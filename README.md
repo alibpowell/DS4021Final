@@ -2,7 +2,7 @@
 
 Final project for DS 4021 (Machine Learning), University of Virginia. Group 8: Ali Powell, Olivia Teng, William Sutton.
 
-GitHub repository: [alibpowell/DS3022Final](https://github.com/alibpowell/DS3022Final). The local folder and notebook names use `DS4021Final`.
+GitHub repository: [alibpowell/DS4021Final](https://github.com/alibpowell/DS4021Final). The repository was previously named `DS3022Final`, and GitHub redirects the old name.
 
 ## Project overview
 
@@ -23,7 +23,7 @@ Each group member tuned their own models on the development data. The group note
 | William Sutton | Student 3 | Feedforward neural network implemented and trained in PyTorch | [`NOTEBOOKS/DS4021Final_Student3.ipynb`](NOTEBOOKS/DS4021Final_Student3.ipynb) |
 | All members | Group component | Standardized comparison, final model selection, and reporting-set evaluation | [`NOTEBOOKS/Final_Reporting_Set.ipynb`](NOTEBOOKS/Final_Reporting_Set.ipynb) |
 
-The descriptive analysis is in [`NOTEBOOKS/Descriptive_Analysis (1).ipynb`](<NOTEBOOKS/Descriptive_Analysis (1).ipynb>).
+The descriptive analysis is in [`NOTEBOOKS/Descriptive_Analysis.ipynb`](<NOTEBOOKS/Descriptive_Analysis.ipynb>).
 
 The three individual notebooks are the versions submitted to Canvas. They are kept byte-for-byte unchanged, and all group-level adjustments are made in `Final_Reporting_Set.ipynb`.
 
@@ -43,7 +43,7 @@ DS4021Final/
 │   ├── almond_monthly_2011_2025.csv
 │   └── GetDSCI.csv
 ├── NOTEBOOKS/
-│   ├── Descriptive_Analysis (1).ipynb
+│   ├── Descriptive_Analysis.ipynb
 │   ├── DS4021Final_Student1.ipynb    # Ridge and SVR
 │   ├── DS4021Final_Student2.ipynb    # Random Forest and Gradient Boosting
 │   ├── DS4021Final_Student3.ipynb    # PyTorch neural network
@@ -53,6 +53,7 @@ DS4021Final/
 │   └── create_data_split.py          # One-time script that created the split
 ├── .gitattributes                    # Keeps dataset bytes (CRLF) exactly as committed
 ├── .gitignore
+├── final_report.pdf                  # Two-page final report
 ├── README.md
 └── requirements.txt
 ```
@@ -66,7 +67,10 @@ DS4021Final/
 
 The DSCI ranges from 0 (no drought) to 500 (the whole state in exceptional drought). The notebooks aggregate weekly DSCI to a monthly mean and maximum before merging it with the monthly almond data.
 
-> **To confirm before submission:** the original publisher and access date of the almond export data are not recorded in the repository or its Git history. Please add them here.
+**Data sources** (both last accessed November 16, 2026):
+
+- Almond exports: USDA Foreign Agricultural Service, Global Agricultural Trade System (GATS), <https://apps.fas.usda.gov/gats/ExpressQuery1.aspx>
+- California DSCI: U.S. Drought Monitor data services API, <https://usdmdataservices.unl.edu/api/StateStatistics/GetDSCI?aoi=06&startdate=1/1/2011&enddate=12/31/2025&statisticsType=1>
 
 ### Chronological split and reporting-set restrictions
 
@@ -129,7 +133,7 @@ Open the notebooks in `NOTEBOOKS/` and run all cells from top to bottom. They fi
 | `DS4021Final_Student1.ipynb` | about 1 minute | Local development data. |
 | `DS4021Final_Student2.ipynb` | under 1 minute | Reads development CSVs from GitHub (needs internet) and writes `student2_cv_results.csv` to the working directory. |
 | `DS4021Final_Student3.ipynb` | under 1 minute | Local development data. |
-| `Descriptive_Analysis (1).ipynb` | under 1 minute | Reads development CSVs from GitHub (needs internet). |
+| `Descriptive_Analysis.ipynb` | under 1 minute | Reads development CSVs from GitHub (needs internet). |
 
 Runtimes were measured on an Apple silicon Mac; slower machines and Google Colab take longer.
 
@@ -210,8 +214,15 @@ All files are regenerated when `Final_Reporting_Set.ipynb` runs.
 
 ## Known issues and limitations
 
-- **Almond data source is undocumented.** The publisher and access date of `almond_monthly_2011_2025.csv` are not recorded in the repository or its Git history (see [Data](#data)).
 - **Reporting files are not read-only in Git checkouts.** The split script set them to read-only, but Git does not keep file permissions. The development, reporting, and `fullsets/` files all match the hashes in `Data/split_manifest.json`, and the group notebook re-checks the hashes before using the reporting set.
-- **Remote data in two notebooks.** `DS4021Final_Student2.ipynb` loads data from `raw.githubusercontent.com/alibpowell/DS3022Final/main/...`. `Descriptive_Analysis (1).ipynb` uses `.../alibpowell/DS4021Final/main/...`, which currently works only through GitHub's redirect after a repository rename. Both need internet access and read whatever is on the `main` branch at run time. The submitted notebooks are kept unchanged, so these URLs are not edited.
+- **Remote data in two notebooks.** `Descriptive_Analysis.ipynb` loads data from `raw.githubusercontent.com/alibpowell/DS4021Final/main/...`. `DS4021Final_Student2.ipynb` uses the repository's old name, `.../alibpowell/DS3022Final/main/...`, which works only through GitHub's redirect after the rename. Both need internet access and read whatever is on the `main` branch at run time. The submitted notebooks are kept unchanged, so these URLs are not edited.
 - **Individual notebook outputs come from older environments.** Re-running them with the pinned versions completes without errors, but results may differ slightly from their saved outputs.
 - **Forecasting assumption.** All forecasts assume last month's export price is available when forecasting. Real publication delays would reduce accuracy for every model, including persistence.
+
+## References
+
+- Almond Board of California. “Why California Almonds Lead the World in Quality, Innovation, & Sustainability.” Almonds.org. Accessed 10 Nov. 2026.
+- Swegal, Hayden. “The Rise and Fall of Almond Prices: Asia, Drought, and Consumer Preference.” *Beyond the Numbers*, vol. 6, no. 12, U.S. Bureau of Labor Statistics, 12 Oct. 2017.
+- United States Department of Agriculture, Foreign Agricultural Service. “Standard Query.” *Global Agricultural Trade System*, <https://apps.fas.usda.gov/gats/ExpressQuery1.aspx>. Accessed 16 Nov. 2026.
+- “Drought Severity and Coverage Index.” *U.S. Drought Monitor*, National Drought Mitigation Center, University of Nebraska–Lincoln, <https://droughtmonitor.unl.edu/DmData/DataDownload/DSCI.aspx>. Accessed 16 Nov. 2026.
+
