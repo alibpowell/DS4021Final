@@ -1,0 +1,17 @@
+Analysis,Model,Feature set,N features,Hyperparameters,Origin,Hyperparameters from
+Baseline,Persistence,Last month's price,1,none,Benchmark,Olivia and William
+Primary,Ridge,Price + season,3,alpha = 0.0001,Original optimized,Ali
+Primary,Ridge,Price + season + lagged drought,9,alpha = 0.01,Group adjustment,Ali (11-feature alpha)
+Primary,SVR,Price + season,3,"linear, C = 1000, epsilon = 0.01",Group adjustment,Ali (11-feature settings)
+Primary,SVR,Price + season + lagged drought,9,"linear, C = 1000, epsilon = 0.01",Group adjustment,Ali (11-feature settings)
+Primary,Random Forest,Price + season,3,"300 trees, max_depth None, min_leaf 1, max_features 1.0",Original evaluated,Olivia
+Primary,Random Forest,Price + season + lagged drought,9,"300 trees, max_depth None, min_leaf 1, max_features 1.0",Group adjustment,Olivia (11-feature settings)
+Primary,Gradient Boosting,Price + season,3,"100 trees, lr 0.05, max_depth 2, subsample 1.0",Original evaluated,Olivia
+Primary,Gradient Boosting,Price + season + lagged drought,9,"100 trees, lr 0.05, max_depth 2, subsample 1.0",Group adjustment,Olivia (11-feature settings)
+Primary,PyTorch NN,Momentum only,1,"8 hidden, lr 0.01, wd 0.1, 200 epochs",Original optimized,William
+Primary,PyTorch NN,Price trends,9,"8 hidden, lr 0.005, wd 1.0, 200 epochs",Original evaluated,William
+Primary,PyTorch NN,Price trends + lagged drought,17,"4 hidden, lr 0.005, wd 1.0, 200 epochs",Original evaluated,William
+Sensitivity,Ridge,Original 11 (incl. same-month drought),11,alpha = 0.01,Original optimized,Ali
+Sensitivity,SVR,Original 11 (incl. same-month drought),11,"linear, C = 1000, epsilon = 0.01",Original optimized,Ali
+Sensitivity,Random Forest,Original 11 (incl. same-month drought),11,"300 trees, max_depth None, min_leaf 1, max_features 1.0",Original optimized,Olivia
+Sensitivity,Gradient Boosting,Original 11 (incl. same-month drought),11,"100 trees, lr 0.05, max_depth 2, subsample 1.0",Original optimized,Olivia

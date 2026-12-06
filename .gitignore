@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+.venv-ds4021/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# macOS metadata
+.DS_Store
+
+# Generated when DS4021Final_Student2.ipynb is run from NOTEBOOKS/
+NOTEBOOKS/student2_cv_results.csv

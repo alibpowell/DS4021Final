@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Data"
+FULLSETS = ROOT / "fullsets"
 CUTOFF = "2023-01-01"
 SOURCES = (
     ("almond_monthly_2011_2025.csv", "month", "%Y-%m-%d"),
@@ -42,7 +43,7 @@ def main():
     }
     outputs = []
     for name, date_column, date_format in SOURCES:
-        source = ROOT / name
+        source = FULLSETS / name
         source_bytes = source.read_bytes()
         reader = csv.reader(io.StringIO(source_bytes.decode("utf-8-sig")))
         header = next(reader)

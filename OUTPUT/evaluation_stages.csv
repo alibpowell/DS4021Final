@@ -1,0 +1,7 @@
+Stage,Model,RMSE,MAE,R²,RMSE vs persistence (%)
+"1. Individual CV (William, 22-month folds)",PyTorch NN (momentum only),0.1893,0.147,0.8627,-5.774016923842707
+"1. Individual CV (William, 22-month folds)",Persistence,0.2009,0.1497,0.8589,0.0
+2. Standardized group CV (12-month folds),PyTorch NN (momentum only),0.13173381644149867,0.10529220716083434,0.5208244370530848,-11.093198686392547
+2. Standardized group CV (12-month folds),Persistence,0.14817068491399704,0.11750666666666665,0.5528431646114373,0.0
+3. Final reporting set (2023–2025),PyTorch NN (momentum only),0.14587562839061244,0.10909382458946938,0.9724797205922652,-14.739167147669052
+3. Final reporting set (2023–2025),Persistence,0.17109336551199822,0.134575,0.9621423460069677,0.0

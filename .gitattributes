@@ -1,0 +1,5 @@
+# Keep the dataset bytes exactly as committed (CRLF line endings, no conversion).
+# The SHA-256 hashes in Data/split_manifest.json depend on these exact bytes.
+Data/development/*.csv -text
+Data/reporting/*.csv -text
+fullsets/*.csv -text
